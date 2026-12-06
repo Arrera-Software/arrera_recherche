@@ -18,3 +18,27 @@ services:
         max-size: "10m"
         max-file: "3"
     restart: unless-stopped
+
+  gluetun:
+    container_name: gluetun
+    image: docker.io/qmcgaw/gluetun:latest
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    environment:
+      - VPN_SERVICE_PROVIDER=custom
+      - VPN_TYPE=wireguard
+      - WIREGUARD_PRIVATE_KEY=${MOZILLA_VPN_PRIVATE_KEY}
+      - WIREGUARD_ADDRESSES=${MOZILLA_VPN_ADDRESSES}
+      - WIREGUARD_PUBLIC_KEY=${MOZILLA_VPN_PUBLIC_KEY}
+      - WIREGUARD_ENDPOINT_IP=${MOZILLA_VPN_ENDPOINT_IP}
+      - WIREGUARD_ENDPOINT_PORT=${MOZILLA_VPN_ENDPOINT_PORT:-51820}
+      - HTTPPROXY=on
+      - HTTPPROXY_LISTENING_ADDRESS=:8888
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    restart: unless-stopped
