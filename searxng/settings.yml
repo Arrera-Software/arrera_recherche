@@ -8,4 +8,5 @@ general:
 
 server:
   secret_key: "KGtoaMe5MmLARyB1eZOhA32ijynVYyJ"
+  limiter: true
   image_proxy: true
