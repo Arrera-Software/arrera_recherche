@@ -19,5 +19,5 @@ server:
 #   request_timeout: 6.0
 #   proxies:
 #     all://:
-#       - socks5://<VPS_TAILSCALE_IP>:1080
+#       - socks5h://<VPS_TAILSCALE_IP>:1080
 #       - http://gluetun:8888
