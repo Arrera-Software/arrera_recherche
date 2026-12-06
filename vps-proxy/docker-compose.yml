@@ -3,7 +3,7 @@ version: '3.7'
 services:
   socks5:
     container_name: searxng-socks5-proxy
-    image: ghcr.io/tarampampam/microsocks:latest
+    image: docker.io/serjs/go-socks5-proxy:latest
     ports:
       # Écoute uniquement sur l'IP Tailscale du VPS (jamais exposé sur Internet)
       - "${VPS_TAILSCALE_IP}:1080:1080"
